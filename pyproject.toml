@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shamy-huruf"
+version = "0.1.0"
+description = "Fold Arabic spellings into one shape and build search keys: hamza forms, alef maqsura, ta marbuta, ligatures, diacritics and tatweel. Pure Python."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Omar Elshamy" }]
+requires-python = ">=3.8"
+keywords = ["arabic", "search", "normalization", "folding", "dedupe", "diacritics", "text", "i18n"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Natural Language :: Arabic",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/omarelshamy25x/shamy-huruf"
+Source = "https://github.com/omarelshamy25x/shamy-huruf"
+Issues = "https://github.com/omarelshamy25x/shamy-huruf/issues"
+
+[project.scripts]
+shamy-huruf = "shamy_huruf.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["shamy_huruf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
