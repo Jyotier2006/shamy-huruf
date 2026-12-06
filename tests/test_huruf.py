@@ -70,6 +70,19 @@ def test_the_hamza_forms_can_stay_distinct():
     assert fold("أحمد", hamza_to_alef=False) == "أحمد"
 
 
+def test_the_persian_and_urdu_forms_fold_to_the_arabic_letters():
+    assert same("کتاب", "كتاب")
+    assert same("ہ", "ه")
+    assert same("ے", "ي")
+    assert same("ں", "ن")
+
+
+def test_letters_with_no_arabic_counterpart_stay_as_they_are():
+    # Peh, tcheh, jeh and gaf are different letters, not spellings of beh,
+    # jeem, zain and kaf, so folding them would match different words.
+    assert fold("پچژگ") == "پچژگ"
+
+
 def test_alef_maqsura_still_folds_when_the_hamza_is_kept():
     assert fold("مصطفى", hamza_to_alef=False) == "مصطفي"
 
