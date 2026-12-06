@@ -26,13 +26,9 @@ Pure Python, no dependencies, no network. Python 3.8 and up.
 
 ## Install
 
-Not on PyPI yet. Install it from the repository:
-
 ```
-pip install git+https://github.com/omarelshamy25x/shamy-huruf.git
+pip install shamy-huruf
 ```
-
-Or clone it and `pip install -e .`. The PyPI name `shamy-huruf` is not published yet, so `pip install shamy-huruf` fails until the first release.
 
 ## What it does
 
