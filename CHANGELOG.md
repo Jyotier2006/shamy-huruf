@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `fold` now folds the Persian and Urdu kaf, heh goal, yeh barree and noon ghunna to the
+  Arabic kaf, heh, yeh and noon, so a word typed on a Persian keyboard matches the same word
+  typed on an Arabic one. Peh, tcheh, jeh and gaf stay distinct, because folding them would
+  match different words (#1).
+
 ## 0.1.0
 
 - `fold` reduces the alef forms, alef maqsura, the hamza seats, ta marbuta, the ligatures, the
