@@ -60,9 +60,6 @@ away.
   different job with its own dictionaries.
 - **It does not transliterate.** Arabizi (`3aref`, `7aga`) is a separate problem; nothing here
   reads Latin letters as Arabic sounds.
-- **It does not fold the Persian and Urdu letter forms yet.** `ک` and `ك`, `ی` and `ي`, `ہ` and
-  `ه` are still different letters here, so a mixed Arabic-Persian corpus does not fully match.
-  That is a known gap, filed as an issue rather than quietly half-done.
 
 ## Command line
 

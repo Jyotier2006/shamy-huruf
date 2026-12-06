@@ -23,6 +23,16 @@ YEH_FORMS = "\u0649\u0626\u06cc"
 #: The letters that fold to a waw: hamza on waw.
 WAW_FORMS = "\u0624"
 
+#: Persian and Urdu letter forms that mean the same as an Arabic letter, folded to that
+#: letter: kaf, heh goal, yeh barree and noon ghunna. Letters with no Arabic counterpart
+#: (peh, tcheh, jeh, gaf) are deliberately absent, so different words never fold together.
+PERSIAN_URDU_FORMS = {
+    "\u06a9": "\u0643",
+    "\u06c1": "\u0647",
+    "\u06d2": "\u064a",
+    "\u06ba": "\u0646",
+}
+
 #: The ligatures that stand for two letters, mapped to the two letters.
 LIGATURES = {
     "\ufefb": "\u0644\u0627",
@@ -90,6 +100,8 @@ def fold(
             out = out.replace(char, "\u064a")
         for char in WAW_FORMS:
             out = out.replace(char, "\u0648")
+        for char, folded in PERSIAN_URDU_FORMS.items():
+            out = out.replace(char, folded)
     else:
         out = out.replace("\u0649", "\u064a")
     if ta_marbuta_to_ha:
