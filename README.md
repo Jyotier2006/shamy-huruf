@@ -1,6 +1,13 @@
 # shamy-huruf
 
+[![PyPI version](https://img.shields.io/pypi/v/shamy-huruf.svg)](https://pypi.org/project/shamy-huruf/)
+[![Python versions](https://img.shields.io/pypi/pyversions/shamy-huruf.svg)](https://pypi.org/project/shamy-huruf/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![tests](https://github.com/omarelshamy25x/shamy-huruf/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-huruf/actions/workflows/tests.yml)
+
 Fold Arabic spellings into one shape, and build keys you can compare.
+
+توحيد كتابة الكلمة العربية في صورة واحدة، وبناء مفتاح بحث تقارن به وتخزّن عليه.
 
 Arabic writes the same word several ways. Hamza sits on a seat or on nothing, alef maqsura is
 drawn for a final yeh in Egypt, ta marbuta gets typed as heh at the end of a word, and a
