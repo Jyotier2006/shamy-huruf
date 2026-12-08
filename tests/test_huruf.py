@@ -61,6 +61,16 @@ def test_the_marks_can_be_stripped_without_folding_the_letters():
     assert remove_diacritics("أحمد") == "أحمد"
 
 
+def test_the_extended_a_marks_are_stripped_without_removing_letters():
+    marks = "\u08f0\u08f1\u08f2"
+    assert remove_diacritics("ب" + marks) == "ب"
+    assert fold("ب" + marks) == "ب"
+    assert remove_diacritics("\u08a0") == "\u08a0"
+    assert all(remove_diacritics(chr(codepoint)) == "" for codepoint in range(0x08D3, 0x08E2))
+    assert all(remove_diacritics(chr(codepoint)) == "" for codepoint in range(0x08E3, 0x0900))
+    assert remove_diacritics("\u08e2") == "\u08e2"
+
+
 def test_ta_marbuta_can_stay_distinct():
     assert fold("مدرسة", ta_marbuta_to_ha=False) == "مدرسة"
     assert fold("مدرسة") == "مدرسه"
