@@ -77,6 +77,12 @@ def test_the_persian_and_urdu_forms_fold_to_the_arabic_letters():
     assert same("ں", "ن")
 
 
+def test_the_persian_and_urdu_forms_still_fold_when_the_hamza_is_kept():
+    assert fold("کتاب", hamza_to_alef=False) == "كتاب"
+    assert fold("ہے", hamza_to_alef=False) == "هي"
+    assert fold("أحمد", hamza_to_alef=False) == "أحمد"
+
+
 def test_letters_with_no_arabic_counterpart_stay_as_they_are():
     # Peh, tcheh, jeh and gaf are different letters, not spellings of beh,
     # jeem, zain and kaf, so folding them would match different words.
@@ -181,6 +187,11 @@ def test_the_cli_prints_the_key():
 def test_the_cli_can_keep_ta_marbuta():
     out = _run([sys.executable, "-m", "shamy_huruf", "--keep-ta-marbuta", "مدرسة"], capture_output=True, check=True)
     assert out.stdout.strip() == "مدرسة"
+
+
+def test_the_cli_still_folds_persian_and_urdu_forms_when_keeping_hamza():
+    out = _run([sys.executable, "-m", "shamy_huruf", "--keep-hamza", "کتاب"], capture_output=True, check=True)
+    assert out.stdout.strip() == "كتاب"
 
 
 def test_same_exits_zero_for_two_spellings_of_one_word():
