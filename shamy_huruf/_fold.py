@@ -100,10 +100,10 @@ def fold(
             out = out.replace(char, "\u064a")
         for char in WAW_FORMS:
             out = out.replace(char, "\u0648")
-        for char, folded in PERSIAN_URDU_FORMS.items():
-            out = out.replace(char, folded)
     else:
         out = out.replace("\u0649", "\u064a")
+    for char, folded in PERSIAN_URDU_FORMS.items():
+        out = out.replace(char, folded)
     if ta_marbuta_to_ha:
         out = out.replace("\u0629", "\u0647")
     if digits_to_ascii:
