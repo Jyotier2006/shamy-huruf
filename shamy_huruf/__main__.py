@@ -32,6 +32,9 @@ def main(argv=None) -> int:
     parser.add_argument("--version", action="version", version="shamy-huruf " + __version__)
     args = parser.parse_args(argv)
 
+    if args.dedupe and args.duplicates:
+        parser.error("--dedupe and --duplicates cannot be combined")
+
     options = {"ta_marbuta_to_ha": not args.keep_ta_marbuta, "hamza_to_alef": not args.keep_hamza}
 
     if args.dedupe or args.duplicates:
