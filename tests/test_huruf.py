@@ -87,6 +87,15 @@ def test_the_persian_and_urdu_forms_fold_to_the_arabic_letters():
     assert same("ں", "ن")
 
 
+def test_the_presentation_forms_fold_to_the_normal_letters():
+    assert fold("ﻣﺤﻤﺪ") == "محمد"
+    assert same("ﻣﺤﻤﺪ", "محمد")
+    assert fold("ﻻ") == "لا"
+    assert fold("ﻷ", hamza_to_alef=False) == "لأ"
+    assert fold("Latin Ａ ①") == "Latin Ａ ①"
+    assert fold("123") == "123"
+
+
 def test_the_persian_and_urdu_forms_still_fold_when_the_hamza_is_kept():
     assert fold("کتاب", hamza_to_alef=False) == "كتاب"
     assert fold("ہے", hamza_to_alef=False) == "هي"

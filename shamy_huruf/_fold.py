@@ -93,6 +93,11 @@ def fold(
     being read rather than searched, and ``hamza_to_alef=False`` to keep the hamza forms.
     """
     out = unicodedata.normalize("NFC", text)
+    out = "".join(
+        unicodedata.normalize("NFKC", char)
+        if "\ufb50" <= char <= "\ufdff" or "\ufe70" <= char <= "\ufeff" else char
+        for char in out
+    )
     for ligature, spelled in LIGATURES.items():
         out = out.replace(ligature, spelled)
     out = remove_diacritics(out)
