@@ -125,6 +125,31 @@ def test_has_arabic_sees_letters_and_not_latin():
     assert not has_arabic("hello 123")
 
 
+def test_has_arabic_does_not_count_marks_that_fold_away():
+    # A bare tatweel and a lone isolated fathatan are marks, not letters: nothing
+    # letter-like survives folding (the isolated fathatan NFKC-decomposes to a space plus
+    # a fathatan, so the fold result is a bare space, not an empty string), and the search
+    # key is empty. has_arabic must say no to all of them.
+    for mark in ("\u0640", "\ufe70", "\u064e"):
+        assert not has_arabic(mark)
+        assert not has_arabic(fold(mark))
+        assert search_key(mark) == ""
+
+
+def test_has_arabic_sees_supplement_and_extended_letters_that_survive_folding():
+    # U+0750 is ARABIC LETTER BEH WITH THREE DOTS HORIZONTALLY BELOW (Arabic Supplement);
+    # U+08A0 is ARABIC LETTER BEH WITH SMALL V BELOW (Arabic Extended-A). Both survive
+    # fold(), so has_arabic must say yes to both.
+    for letter in ("\u0750", "\u08a0"):
+        assert has_arabic(letter)
+        assert fold(letter) == letter
+
+
+def test_has_arabic_keeps_treating_digits_as_not_letters():
+    assert not has_arabic("\u0660\u0661\u0662")
+    assert not has_arabic("\u06f0\u06f1\u06f2")
+
+
 # --- the key ---------------------------------------------------------------
 
 

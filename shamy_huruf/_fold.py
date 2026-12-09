@@ -57,8 +57,44 @@ DIACRITICS = (
 _DIACRITICS_RE = re.compile("[%s]" % re.escape(DIACRITICS))
 _WHITESPACE_RE = re.compile(r"\s+")
 
+#: The letter ranges the folder knows, in order: the base Arabic block (hamza through
+#: ghain, then feh through yeh, skipping the marks between them), the letters after the
+#: digits and the Persian/Urdu forms, the Arabic Supplement block, the letter half of
+#: Arabic Extended-A (U+08A0-U+08D2; the rest are Quranic annotation marks that already
+#: sit in ``DIACRITICS``), and the presentation forms of letters. The presentation forms
+#: of marks (U+FE70-U+FE7F) are deliberately absent.
+_ARABIC_LETTER_RANGES = (
+    (0x0621, 0x063A),
+    (0x0641, 0x064A),
+    (0x066E, 0x06D3),
+    (0x06FA, 0x06FC),
+    (0x0750, 0x077F),
+    (0x08A0, 0x08D2),
+    (0xFB50, 0xFDFD),
+    (0xFE80, 0xFEFC),
+)
+
+
+def _build_arabic_letter_re() -> "re.Pattern[str]":
+    """Compile the Arabic-letter test from the named ranges, minus the marks.
+
+    The exclusion is derived from ``DIACRITICS`` itself, so a mark added there can never be
+    counted as a letter again. This is what keeps ``has_arabic`` and ``fold`` in step: the
+    tatweel, the harakat and the Quranic marks sit inside otherwise-letter ranges, and the
+    subtraction drops them without a second list that could drift.
+    """
+    marks = frozenset(DIACRITICS)
+    letters = "".join(
+        chr(c)
+        for lo, hi in _ARABIC_LETTER_RANGES
+        for c in range(lo, hi + 1)
+        if chr(c) not in marks
+    )
+    return re.compile("[%s]" % re.escape(letters))
+
+
 #: Every Arabic letter the folder knows, used to decide whether a string is worth folding.
-_ARABIC_LETTER_RE = re.compile("[\u0621-\u064a\u066e-\u06d3\u06fa-\u06fc\ufb50-\ufdfd\ufe70-\ufefc]")
+_ARABIC_LETTER_RE = _build_arabic_letter_re()
 
 _ASCII_DIGITS = "0123456789"
 _ARABIC_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"
