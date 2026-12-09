@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `fold` also folds the Arabic Presentation Forms-A and -B blocks to the normal letters (#9). The CLI rejects `--dedupe` together with `--duplicates` (#10).
 - `fold` now folds the Persian and Urdu kaf, heh goal, yeh barree and noon ghunna to the
   Arabic kaf, heh, yeh and noon, so a word typed on a Persian keyboard matches the same word
   typed on an Arabic one. Peh, tcheh, jeh and gaf stay distinct, because folding them would
