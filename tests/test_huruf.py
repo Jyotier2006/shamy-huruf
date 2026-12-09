@@ -226,6 +226,13 @@ def test_the_cli_reports_duplicates():
     assert out.stdout.strip() == "محمد <- مُحَمَّد"
 
 
+def test_the_cli_rejects_dedupe_with_duplicates():
+    out = _run([sys.executable, "-m", "shamy_huruf", "--dedupe", "--duplicates"],
+               input="أحمد\nاحمد\n", capture_output=True)
+    assert out.returncode == 2
+    assert "--dedupe" in out.stderr and "--duplicates" in out.stderr
+
+
 def test_the_cli_strips_marks_only():
     out = _run([sys.executable, "-m", "shamy_huruf", "--strip", "مُحَمَّد"], capture_output=True, check=True)
     assert out.stdout.strip() == "محمد"
