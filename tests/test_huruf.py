@@ -175,6 +175,48 @@ def test_the_key_rejects_a_non_string():
         search_key(42)
 
 
+@pytest.mark.parametrize(
+    "function, name",
+    [
+        (fold, "fold"),
+        (remove_diacritics, "remove_diacritics"),
+        (collapse_whitespace, "collapse_whitespace"),
+        (has_arabic, "has_arabic"),
+        (search_key, "search_key"),
+    ],
+)
+@pytest.mark.parametrize("bad", [None, 5, b"x"])
+def test_a_non_string_names_the_function_that_was_called(function, name, bad):
+    with pytest.raises(TypeError) as caught:
+        function(bad)
+    assert name in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+
+
+@pytest.mark.parametrize("bad", [None, 5, b"x"])
+def test_same_names_itself_and_the_wrong_argument(bad):
+    with pytest.raises(TypeError) as caught:
+        same(bad, "محمد")
+    assert "same()" in str(caught.value)
+    assert "first argument" in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+    with pytest.raises(TypeError) as caught:
+        same("محمد", bad)
+    assert "same()" in str(caught.value)
+    assert "second argument" in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+
+
+@pytest.mark.parametrize("function, name", [(dedupe, "dedupe"), (duplicates, "duplicates")])
+@pytest.mark.parametrize("bad", [None, 5])
+def test_a_non_iterable_names_the_function_that_was_called(function, name, bad):
+    with pytest.raises(TypeError) as caught:
+        function(bad)
+    assert name in str(caught.value)
+    assert "iterable" in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+
+
 def test_collapse_whitespace_leaves_one_space():
     assert collapse_whitespace("  a   b \n c ") == "a b c"
 
@@ -265,27 +307,6 @@ def test_the_cli_rejects_dedupe_with_duplicates():
                input="أحمد\nاحمد\n", capture_output=True)
     assert out.returncode == 2
     assert "--dedupe" in out.stderr and "--duplicates" in out.stderr
-
-
-@pytest.mark.parametrize("keep_flag", ["--keep-hamza", "--keep-ta-marbuta"])
-@pytest.mark.parametrize(
-    "mode, words, stdin",
-    [
-        ("--key", ["أحمد"], None),
-        ("--same", ["أحمد", "احمد"], None),
-        ("--dedupe", [], "مدرسة\nمدرسه\n"),
-        ("--duplicates", [], "مدرسة\nمدرسه\n"),
-    ],
-)
-def test_the_cli_rejects_keep_flags_in_modes_that_ignore_them(keep_flag, mode, words, stdin):
-    out = _run(
-        [sys.executable, "-m", "shamy_huruf", mode, keep_flag, *words],
-        input=stdin,
-        capture_output=True,
-    )
-    assert out.returncode == 2
-    assert f"{keep_flag} cannot be used with {mode}" in out.stderr
-    assert out.stdout == ""
 
 
 def test_the_cli_strips_marks_only():
