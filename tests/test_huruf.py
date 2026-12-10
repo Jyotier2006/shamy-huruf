@@ -309,6 +309,27 @@ def test_the_cli_rejects_dedupe_with_duplicates():
     assert "--dedupe" in out.stderr and "--duplicates" in out.stderr
 
 
+@pytest.mark.parametrize("keep_flag", ["--keep-hamza", "--keep-ta-marbuta"])
+@pytest.mark.parametrize(
+    "mode, words, stdin",
+    [
+        ("--key", ["أحمد"], None),
+        ("--same", ["أحمد", "احمد"], None),
+        ("--dedupe", [], "مدرسة\nمدرسه\n"),
+        ("--duplicates", [], "مدرسة\nمدرسه\n"),
+    ],
+)
+def test_the_cli_rejects_keep_flags_in_modes_that_ignore_them(keep_flag, mode, words, stdin):
+    out = _run(
+        [sys.executable, "-m", "shamy_huruf", mode, keep_flag, *words],
+        input=stdin,
+        capture_output=True,
+    )
+    assert out.returncode == 2
+    assert f"{keep_flag} cannot be used with {mode}" in out.stderr
+    assert out.stdout == ""
+
+
 def test_the_cli_strips_marks_only():
     out = _run([sys.executable, "-m", "shamy_huruf", "--strip", "مُحَمَّد"], capture_output=True, check=True)
     assert out.stdout.strip() == "محمد"
