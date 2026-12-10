@@ -175,6 +175,48 @@ def test_the_key_rejects_a_non_string():
         search_key(42)
 
 
+@pytest.mark.parametrize(
+    "function, name",
+    [
+        (fold, "fold"),
+        (remove_diacritics, "remove_diacritics"),
+        (collapse_whitespace, "collapse_whitespace"),
+        (has_arabic, "has_arabic"),
+        (search_key, "search_key"),
+    ],
+)
+@pytest.mark.parametrize("bad", [None, 5, b"x"])
+def test_a_non_string_names_the_function_that_was_called(function, name, bad):
+    with pytest.raises(TypeError) as caught:
+        function(bad)
+    assert name in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+
+
+@pytest.mark.parametrize("bad", [None, 5, b"x"])
+def test_same_names_itself_and_the_wrong_argument(bad):
+    with pytest.raises(TypeError) as caught:
+        same(bad, "محمد")
+    assert "same()" in str(caught.value)
+    assert "first argument" in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+    with pytest.raises(TypeError) as caught:
+        same("محمد", bad)
+    assert "same()" in str(caught.value)
+    assert "second argument" in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+
+
+@pytest.mark.parametrize("function, name", [(dedupe, "dedupe"), (duplicates, "duplicates")])
+@pytest.mark.parametrize("bad", [None, 5])
+def test_a_non_iterable_names_the_function_that_was_called(function, name, bad):
+    with pytest.raises(TypeError) as caught:
+        function(bad)
+    assert name in str(caught.value)
+    assert "iterable" in str(caught.value)
+    assert type(bad).__name__ in str(caught.value)
+
+
 def test_collapse_whitespace_leaves_one_space():
     assert collapse_whitespace("  a   b \n c ") == "a b c"
 
