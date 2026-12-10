@@ -35,6 +35,19 @@ def main(argv=None) -> int:
     if args.dedupe and args.duplicates:
         parser.error("--dedupe and --duplicates cannot be combined")
 
+    keep_flags = [
+        flag
+        for flag, enabled in (
+            ("--keep-ta-marbuta", args.keep_ta_marbuta),
+            ("--keep-hamza", args.keep_hamza),
+        )
+        if enabled
+    ]
+    if keep_flags:
+        for mode in ("dedupe", "duplicates", "same", "key"):
+            if getattr(args, mode):
+                parser.error(f"{', '.join(keep_flags)} cannot be used with --{mode}")
+
     options = {"ta_marbuta_to_ha": not args.keep_ta_marbuta, "hamza_to_alef": not args.keep_hamza}
 
     if args.dedupe or args.duplicates:

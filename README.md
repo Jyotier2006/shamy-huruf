@@ -85,6 +85,9 @@ shamy-huruf --duplicates < names.txt
 echo "أحمد" | shamy-huruf
 ```
 
+Use `--keep-hamza` and `--keep-ta-marbuta` for plain folding. The CLI rejects
+either flag with `--key`, `--same`, `--dedupe`, or `--duplicates`.
+
 ## Contributing
 
 Good first issues are labelled in the tracker. Tests are plain pytest, no network:

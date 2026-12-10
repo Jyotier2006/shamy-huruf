@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The CLI rejects `--keep-hamza` and `--keep-ta-marbuta` with `--key`, `--same`,
+  `--dedupe`, or `--duplicates` (#17).
 - `has_arabic` now agrees with `fold` about what an Arabic letter is: it says no to marks
   that fold away (tatweel, harakat, Quranic marks, presentation forms of marks) and yes to
   Arabic Supplement and Arabic Extended-A letters that survive folding (#15).
